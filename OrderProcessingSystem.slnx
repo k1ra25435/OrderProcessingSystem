@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/NotificationService/">
+    <Project Path="src/NotificationService/NotificationService.WebApi/NotificationService.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/OrderService/">
+    <Project Path="src/OrderService/OrderService.DataAccess.Postgres/OrderService.DataAccess.Postgres.csproj" />
+  </Folder>
+  <Folder Name="/src/PaymentService/">
+    <Project Path="src/PaymentService/PaymentService.DataAccess.Postgres/PaymentService.DataAccess.Postgres.csproj" />
+  </Folder>
+</Solution>
