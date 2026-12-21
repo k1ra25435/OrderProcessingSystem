@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PaymentService.DataAccess.Postgres;
+using FluentValidation;
+using PaymentService.WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,7 +15,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<PaymentDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+builder.Services.AddSingleton<KafkaProducer>();
+
 var app = builder.Build();
+
+
 
 if (app.Environment.IsDevelopment())
 {
