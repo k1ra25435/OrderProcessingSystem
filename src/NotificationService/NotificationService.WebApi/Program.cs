@@ -1,25 +1,15 @@
+using NotificationService.WebApi.Hubs;
+using NotificationService.WebApi.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// Добавляем SignalR и фоновый слушатель Kafka
+builder.Services.AddSignalR();
+builder.Services.AddHostedService<KafkaConsumerService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
+// Указываем URL-адрес, по которому клиенты будут подключаться по WebSockets
+app.MapHub<NotificationHub>("/notifications");
 
 app.Run();
